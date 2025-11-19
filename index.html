@@ -289,6 +289,11 @@
             padding: 2rem;
             text-align: center;
         }
+        .text-red-500 { color: #ef4444; }
+        .fixed { position: fixed; }
+        .bottom-8 { bottom: 2rem; }
+        .right-8 { right: 2rem; }
+        .z-50 { z-index: 50; }
     </style>
 </head>
 <body class="bg-white">
@@ -641,15 +646,15 @@
                             <h2 class="text-3xl font-bold text-gray-800 mb-6">Send us a message</h2>
                             <div class="space-y-5">
                                 <div>
-                                    <label for="name" class="block text-gray-700 font-medium mb-2">Name</label>
+                                    <label for="name" class="block text-gray-700 font-medium mb-2">Name <span class="text-red-500">*</span></label>
                                     <input type="text" id="name" name="name" class="form-input" required>
                                  </div>
                                 <div>
-                                    <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                                    <label for="email" class="block text-gray-700 font-medium mb-2">Email <span class="text-red-500">*</span></label>
                                     <input type="email" id="email" name="email" class="form-input" required>
                                 </div>
                                 <div>
-                                    <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                                    <label for="message" class="block text-gray-700 font-medium mb-2">Message <span class="text-red-500">*</span></label>
                                     <textarea id="message" name="message" rows="5" class="form-input" required></textarea>
                                 </div>
                                 <div>
@@ -694,6 +699,10 @@
             <p>&copy; 2025 Loving Homes. All rights reserved.</p>
         </div>
     </footer>
+    
+    <button id="back-to-top" class="hidden fixed bottom-8 right-8 bg-brandGreen text-white p-3 rounded-full shadow-lg hover:bg-brandGreenDark transition-all z-50" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M213.7,165.7a8,8,0,0,1-11.3,0L128,91.3l-74.3,74.4a8,8,0,0,1-11.3-11.3l80-80a8,8,0,0,1,11.3,0l80,80A8,8,0,0,1,213.7,165.7Z"></path></svg>
+    </button>
 
     <!-- 
       EMBEDDED JAVASCRIPT
@@ -877,8 +886,27 @@
 
             // Show the home page by default
             showPage('home');
+
+            const backToTopBtn = document.getElementById('back-to-top');
+            if (backToTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 300) {
+                        backToTopBtn.classList.remove('hidden');
+                    } else {
+                        backToTopBtn.classList.add('hidden');
+                    }
+                });
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+
         });
+
+
     </script>
 
+    
 </body>
 </html>
